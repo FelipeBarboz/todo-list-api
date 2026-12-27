@@ -5,8 +5,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import lombok.Getter;
-import lombok.Setter;
 
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Getter
@@ -23,14 +23,18 @@ public class User {
     @Column(name = "password_hash", nullable = false, length = 100)
     private String passwordHash;
 
-    @Column(name = "email", nullable = false, length = 254)
+    @Column(name = "email", nullable = false, unique = true, length = 254)
     private String email;
 
-    public User(UUID id, String name, String passwordHash, String email) {
+    @Column(name = "created_at", nullable = false)
+    private LocalDateTime created_at;
+
+    public User(UUID id, String name, String passwordHash, String email, LocalDateTime created_at) {
         this.id = id;
         this.name = name;
         this.passwordHash = passwordHash;
         this.email = email;
+        this.created_at = created_at;
     }
 
     public void changeName(String newName){
@@ -54,7 +58,6 @@ public class User {
         if (!newEmail.contains("@")) {
             throw new RuntimeException("Invalid email");
         }
-
         this.email = newEmail;
     }
 }
