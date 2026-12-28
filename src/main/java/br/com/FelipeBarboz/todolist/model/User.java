@@ -50,6 +50,7 @@ public class User {
         }
         this.passwordHash = newPassword;
     }
+
     public void changeEmail(String newEmail){
         if (newEmail == null || newEmail.isBlank()){
             throw new RuntimeException("The email cannot be empty");

@@ -19,7 +19,7 @@ public class UserService {
         this.passwordEncoder = passwordEncoder;
     }
 
-    public User findById(UUID id){
+    public User findUserById(UUID id){
         return findUserOrThrow(id);
     }
 
